@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Year - Winter Theme</title>
+    <style>
+        body {
+            background: linear-gradient(to bottom, #0a529a, #347ec9); 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            color: #2f4f7f; 
+        }
+
+        .container {
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0px 10px 40px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        h1 {
+            font-size: 34px;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .year-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .year-button {
+            background: linear-gradient(135deg, #92bce0, #608bb4); 
+            padding: 15px 25px;
+            font-size: 18px;
+            color: white;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.3s ease, background 0.3s ease;
+            box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .year-button:hover {
+            background: linear-gradient(135deg, #608bb4, #92bce0);
+            transform: scale(1.1);
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: white;
+            font-size: 1em;
+            opacity: 0.8;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Select a Year</h1>
+        <div class="year-list">
+
+            <script>
+                const currentYear = new Date().getFullYear();
+                for (let i = currentYear - 10; i <= currentYear + 10; i++) {
+                    document.write(`<button class="year-button" onclick="selectYear(${i})">${i}</button>`);
+                }
+            </script>
+        </div>
+    </div>
+
+    <script>
+        function createSnowflakes() {
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            snowflake.textContent = '❄'; 
+            snowflake.style.left = `${Math.random() * 100}vw`;
+            snowflake.style.animationDuration = `${3 + Math.random() * 5}s`;
+            snowflake.style.fontSize = `${10 + Math.random() * 20}px`;
+            document.body.appendChild(snowflake);
+            setTimeout(() => snowflake.remove(), 8000);
+        }
+
+        setInterval(createSnowflakes, 200); 
+
+        function selectYear(year) {
+            localStorage.setItem('selectedYear', year);
+            window.location.href = 'monthwinter.html'; 
+        }
+    </script>
+</body>
+</html>

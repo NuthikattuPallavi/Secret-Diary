@@ -1,0 +1,8 @@
+<h2>Your Reminders for Today</h2>
+<ul>
+    {% for reminder in reminders %}
+        <li>{{ reminder }}</li>
+    {% endfor %}
+</ul>
+
+<a href="/diary">Go back to your Diary</a>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Year - Beach Sand Theme</title>
+    <style>
+        body {
+            background: linear-gradient(to bottom, #f4e4c3, #e0c9a6); 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+        }
+        .beach-icon {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 30px;
+            opacity: 0.8;
+        }
+        .sun-sticker {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 30px;
+            opacity: 0.8;
+        }
+        .container {
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0px 10px 40px rgba(0, 0, 0, 0.15);
+            width: 80%;
+        }
+        h1 {
+            color: #5d4037;
+            font-size: 34px;
+        }
+        .year-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+        .year-button {
+            background: linear-gradient(135deg, #8ecae6, #219ebc); 
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: transform 0.3s ease;
+        }
+        .year-button:hover {
+            background: linear-gradient(135deg, #219ebc, #8ecae6);
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="beach-icon">🏝️</div>
+    <div class="sun-sticker">☀️</div>
+
+    <script>
+        function selectYear(year) {
+            localStorage.setItem('selectedYear', year);
+            window.location.href = 'monthsummer.html';
+        }
+    </script>
+    <div class="container">
+        <h1>Select a Year</h1>
+        <div class="year-list">
+            <script>
+                const currentYear = new Date().getFullYear();
+                for (let i = currentYear - 10; i <= currentYear + 10; i++) {
+                    document.write(`<button class="year-button" onclick="selectYear(${i})">${i}</button>`);
+                }
+            </script>
+        </div>
+    </div>
+</body>
+</html>
